@@ -1,151 +1,552 @@
 
-
 <!DOCTYPE html>
-
 <html lang="zh-CN">
-
 <head>
-
-  <meta charset="UTF-8">
-
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>我的个人主页</title>
-
-  <style>
-
-    body {
-
-      margin: 0;
-
-      font-family: "Microsoft YaHei", sans-serif;
-
-      background: #f3f6fb;
-
-      color: #263445;
-
-      text-align: center;
-
-    }
-
-    header {
-
-      background: #2457a7;
-
-      color: white;
-
-      padding: 65px 20px;
-
-    }
-
-    header h1 {
-
-      font-size: 38px;
-
-    }
-
-    header p {
-
-      font-size: 18px;
-
-    }
-
-    main {
-
-      max-width: 760px;
-
-      margin: 35px auto;
-
-      padding: 0 20px;
-
-    }
-
-    section {
-
-      background: white;
-
-      padding: 28px;
-
-      margin-bottom: 22px;
-
-      border-radius: 14px;
-
-      box-shadow: 0 3px 12px #0000000d;
-
-    }
-
-    h2 {
-
-      color: #2457a7;
-
-    }
-
-    footer {
-
-      padding: 25px;
-
-      color: #687789;
-
-    }
-
-  </style>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>赵先生的个人网站</title>
+<style>
+:root {
+  --blue: #00d9ff;
+  --cyan: #62f5ff;
+  --gold: #c99b35;
+  --bg: #050914;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: #e7faff;
+  background:
+    radial-gradient(ellipse at 50% 30%, #102344 0%, transparent 55%),
+    linear-gradient(135deg, #050914, #080d1c 55%, #030611);
+  font-family: "Arial", "Microsoft YaHei", sans-serif;
+  overflow-x: hidden;
+}
+body::before {
+  content: "01001010 01000111 01001011 01000011 01010011 01001010 01000111 01001011 01001010";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  color: rgba(0, 217, 255, .055);
+  font: 12px monospace;
+  letter-spacing: 8px;
+  line-height: 34px;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+.scanlines {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: .13;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(0, 217, 255, .12) 4px
+  );
+}
+header {
+  padding: 22px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(0,217,255,.2);
+  font-family: monospace;
+  letter-spacing: 2px;
+}
+.logo { color: var(--cyan); font-weight: bold; }
+.status { color: #65e9a9; font-size: 12px; }
+main {
+  width: min(920px, 92%);
+  margin: 0 auto;
+  padding: 55px 0 80px;
+  text-align: center;
+}
+.eyebrow {
+  color: var(--cyan);
+  font: 12px monospace;
+  letter-spacing: 5px;
+  margin-bottom: 17px;
+}
+h1 {
+  font-size: clamp(27px, 5vw, 46px);
+  margin: 0 0 12px;
+  letter-spacing: 3px;
+  text-shadow: 0 0 18px rgba(0,217,255,.55);
+}
+.subtitle {
+  color: #8daec4;
+  font: 12px monospace;
+  letter-spacing: 3px;
+  margin-bottom: 38px;
+}
+.profile-wrap {
+  width: min(390px, 92vw);
+  margin: 0 auto;
+  padding: 14px;
+  border: 1px solid rgba(0,217,255,.55);
+  background: rgba(7,20,39,.72);
+  box-shadow: 0 0 25px rgba(0,217,255,.13),
+              inset 0 0 25px rgba(0,217,255,.07);
+  position: relative;
+}
+.profile-wrap::before,
+.profile-wrap::after {
+  content: "";
+  position: absolute;
+  width: 35px;
+  height: 35px;
+  border-color: var(--cyan);
+  border-style: solid;
+}
+.profile-wrap::before {
+  top: -5px; left: -5px;
+  border-width: 2px 0 0 2px;
+}
+.profile-wrap::after {
+  right: -5px; bottom: -5px;
+  border-width: 0 2px 2px 0;
+}
+.photo-button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+}
+.photo-button img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center;
+  background: #0b1930;
+  border: 1px solid rgba(0,217,255,.35);
+}
+.photo-hint {
+  color: var(--cyan);
+  font: 11px monospace;
+  letter-spacing: 2px;
+  margin-top: 12px;
+}
+.tags-area {
+  margin: 24px auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 11px;
+  max-width: 540px;
+  min-height: 45px;
+  transition: .4s;
+}
+.tags-area.hidden {
+  opacity: 0;
+  transform: translateY(-12px);
+  pointer-events: none;
+  height: 0;
+  min-height: 0;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.tag {
+  color: #a9c5d8;
+  border: 1px solid rgba(117,171,202,.4);
+  background: rgba(12,28,48,.8);
+  padding: 10px 15px;
+  font-size: 14px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .25s;
+  border-radius: 2px;
+}
+.tag:hover { border-color: var(--cyan); }
+.tag.active {
+  color: var(--tag-color);
+  border-color: var(--tag-color);
+  background: color-mix(in srgb, var(--tag-color) 12%, transparent);
+  box-shadow: 0 0 15px color-mix(in srgb, var(--tag-color) 45%, transparent);
+  text-shadow: 0 0 8px var(--tag-color);
+}
+.radiation {
+  display: inline-block;
+  margin-right: 6px;
+  color: var(--tag-color);
+  font-size: 17px;
+}
+.intro-link {
+  display: inline-block;
+  margin-top: 44px;
+  padding: 15px 35px;
+  color: var(--cyan);
+  text-decoration: none;
+  border: 1px solid var(--cyan);
+  background: rgba(0,217,255,.06);
+  letter-spacing: 3px;
+  transition: .3s;
+}
+.intro-link:hover {
+  color: #06101d;
+  background: var(--cyan);
+  box-shadow: 0 0 25px rgba(0,217,255,.55);
+}
+footer {
+  padding: 20px;
+  text-align: center;
+  color: #54748a;
+  font: 10px monospace;
+  letter-spacing: 2px;
+  border-top: 1px solid rgba(0,217,255,.12);
+}
+/* 自我介绍页面 */
+#introPage {
+  display: none;
+  min-height: 70vh;
+  padding: 60px 15px;
+}
+#introPage.show { display: block; }
+.intro-card {
+  max-width: 700px;
+  margin: auto;
+  padding: 35px 28px;
+  border: 1px solid rgba(0,217,255,.45);
+  background: rgba(6,19,38,.85);
+  box-shadow: 0 0 35px rgba(0,217,255,.12);
+}
+.intro-card h2 {
+  color: var(--cyan);
+  letter-spacing: 5px;
+}
+.intro-card p {
+  color: #c2d9e8;
+  line-height: 2.2;
+  font-size: 16px;
+  text-align: left;
+}
+.back-button {
+  margin-top: 20px;
+  padding: 12px 24px;
+  color: var(--cyan);
+  border: 1px solid var(--cyan);
+  background: transparent;
+  cursor: pointer;
+}
+/* 黑客加载动画 */
+#loading {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: #02060d;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  font-family: monospace;
+}
+#loading.show { display: flex; }
+.loading-title {
+  color: var(--cyan);
+  font-size: 25px;
+  letter-spacing: 5px;
+  margin-bottom: 25px;
+  text-shadow: 0 0 15px var(--cyan);
+}
+.loading-text {
+  color: #7da5bb;
+  font-size: 12px;
+  margin: 8px;
+}
+.progress-box {
+  width: min(320px, 80vw);
+  height: 8px;
+  border: 1px solid var(--cyan);
+  margin-top: 20px;
+  padding: 2px;
+}
+#progress {
+  width: 0;
+  height: 100%;
+  background: var(--cyan);
+  box-shadow: 0 0 15px var(--cyan);
+}
+#percent {
+  color: var(--cyan);
+  margin-top: 12px;
+}
+/* 密码彩蛋 */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgba(0,0,0,.83);
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.modal.show { display: flex; }
+.modal-card {
+  width: min(420px, 100%);
+  padding: 28px 22px;
+  border: 1px solid var(--cyan);
+  background: #071426;
+  box-shadow: 0 0 35px rgba(0,217,255,.3);
+  text-align: center;
+}
+.modal-card h2 {
+  color: var(--cyan);
+  letter-spacing: 4px;
+  font-size: 19px;
+}
+.modal-card p {
+  color: #9bb7ca;
+  font-size: 12px;
+}
+.slots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 22px 0;
+}
+.slot {
+  width: 40px;
+  height: 48px;
+  border: 1px solid rgba(0,217,255,.55);
+  display: grid;
+  place-items: center;
+  color: var(--cyan);
+  font: 21px monospace;
+  background: #020b17;
+}
+#passwordInput {
+  width: 100%;
+  padding: 13px;
+  text-align: center;
+  color: var(--cyan);
+  background: #020b17;
+  border: 1px solid rgba(0,217,255,.5);
+  outline: none;
+  font: 18px monospace;
+  letter-spacing: 5px;
+}
+.unlock-button, .close-button {
+  padding: 11px 22px;
+  margin: 15px 5px 0;
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  background: transparent;
+  cursor: pointer;
+}
+#secretMessage {
+  display: none;
+  color: #f2d27a;
+  font-size: 19px;
+  line-height: 1.8;
+  margin-top: 22px;
+  text-shadow: 0 0 12px rgba(242,210,122,.4);
+}
+@media(max-width:500px) {
+  main { padding-top: 40px; }
+  .tag { padding: 9px 11px; font-size: 13px; }
+  .profile-wrap { width: min(330px, 90vw); }
+  .intro-card { padding: 25px 20px; }
+  header { padding: 17px 5%; }
+}
+</style>
 </head>
-
 <body>
+<div class="scanlines"></div>
 
-  <header>
+<header>
+  <div class="logo">Z.G.J // PERSONAL SYSTEM</div>
+  <div class="status">● SYSTEM ONLINE</div>
+</header>
 
-    <h1>欢迎来到我的个人主页</h1>
+<main id="homePage">
+  <div class="eyebrow">WELCOME TO MY DIGITAL WORLD</div>
+  <h1>欢迎来到我的个人主页</h1>
+  <div class="subtitle">IDENTITY VERIFIED // 赵先生的个人网站</div>
 
-    <p>记录生活，分享兴趣，探索未来</p>
+  <div class="profile-wrap">
+    <button class="photo-button" id="photoButton" aria-label="展开或收起个人标签">
+      <img src="12378.jpg" alt="赵国锦的个人照片">
+      <div class="photo-hint">点击照片 // 展开个人数据标签</div>
+    </button>
+  </div>
 
-  </header>
+  <div class="tags-area hidden" id="tagsArea">
+    <button class="tag" data-tag="帅气">帅气</button>
+    <button class="tag" data-tag="聪明">聪明</button>
+    <button class="tag" data-tag="善良">善良</button>
+    <button class="tag" data-tag="游戏迷">游戏迷</button>
+    <button class="tag" data-tag="小说迷">小说迷</button>
+    <button class="tag" data-tag="吉他">吉他</button>
+    <button class="tag" data-tag="音乐">音乐</button>
+  </div>
 
-  <main>
+  <a class="intro-link" href="#" id="introLink">[ 进入自我介绍 ]</a>
+</main>
 
-    <section>
+<section id="introPage">
+  <div class="intro-card">
+    <div class="eyebrow">PERSONAL PROFILE // 001</div>
+    <h2>关于我 · ABOUT ME</h2>
+    <p>我叫赵国锦，是中国农业大学的一名学生，很高兴能在网上与你相遇。我爱听歌，会弹吉他也爱玩游戏，以快乐为人生信条，但愿我的自我介绍也能为你带来快乐，希望你能幸福的渡过每一个清晨与黄昏！</p>
+    <button class="back-button" id="backButton">返回主页</button>
+  </div>
+</section>
 
-      <h2>关于我</h2>
+<footer>© Z.G.J DIGITAL SPACE // BUILT WITH CURIOSITY</footer>
 
-      <p>你好！欢迎来到我的个人主页。</p>
+<div id="loading">
+  <div class="loading-title">正在骇入中</div>
+  <div class="loading-text">CONNECTING TO PERSONAL DATABASE...</div>
+  <div class="loading-text" id="loadingStatus">INITIALIZING SYSTEM...</div>
+  <div class="progress-box"><div id="progress"></div></div>
+  <div id="percent">0%</div>
+</div>
 
-      <p>这里是属于我的数字空间。</p>
+<div class="modal" id="secretModal">
+  <div class="modal-card">
+    <h2 id="modalTitle">◆ SECRET ACCESS ◆</h2>
+    <p id="modalHint">检测到全部个人标签已激活，请输入六位访问密码</p>
+    <div class="slots" id="slots">
+      <div class="slot">_</div><div class="slot">_</div>
+      <div class="slot">_</div><div class="slot">_</div>
+      <div class="slot">_</div><div class="slot">_</div>
+    </div>
+    <input id="passwordInput" maxlength="6" autocomplete="off"
+           placeholder="输入六位密码" aria-label="输入六位密码">
+    <div>
+      <button class="unlock-button" id="unlockButton">解锁</button>
+      <button class="close-button" id="closeButton">关闭</button>
+    </div>
+    <div id="secretMessage">康神开播了，真的假的，我靠真开播了</div>
+  </div>
+</div>
 
-    </section>
+<script>
+const photoButton = document.getElementById("photoButton");
+const tagsArea = document.getElementById("tagsArea");
+const tags = document.querySelectorAll(".tag");
+const activatedTags = new Set();
+let secretOpened = false;
 
-    <section>
+photoButton.addEventListener("click", () => {
+  tagsArea.classList.toggle("hidden");
+});
 
-      <h2>我的兴趣</h2>
+function randomColor() {
+  const n = Math.random();
+  if (n < 0.495) return "#00d9ff";
+  if (n < 0.99) return "#62f5ff";
+  return "#c99b35";
+}
 
-      <p>探索科技、学习新知识、发现精彩世界。</p>
+tags.forEach(tag => {
+  tag.addEventListener("click", (event) => {
+    event.stopPropagation();
 
-    </section>
+    if (tag.classList.contains("active")) {
+      tag.classList.remove("active");
+      tag.style.removeProperty("--tag-color");
+      tag.innerHTML = tag.dataset.tag;
+      return;
+    }
 
-    <section>
+    const color = randomColor();
+    tag.style.setProperty("--tag-color", color);
+    tag.classList.add("active");
+    tag.innerHTML = '<span class="radiation">☢</span>' + tag.dataset.tag;
+    activatedTags.add(tag.dataset.tag);
 
-      <h2>我的学习与成长</h2>
+    if (activatedTags.size === tags.length && !secretOpened) {
+      secretOpened = true;
+      document.getElementById("secretModal").classList.add("show");
+      document.getElementById("passwordInput").focus();
+    }
+  });
+});
 
-      <p>从零开始学习网站制作，不断进步。</p>
+/* 自我介绍：模拟黑客加载动画 */
+const introLink = document.getElementById("introLink");
+const loading = document.getElementById("loading");
+const progress = document.getElementById("progress");
+const percent = document.getElementById("percent");
+const loadingStatus = document.getElementById("loadingStatus");
 
-    </section>
+introLink.addEventListener("click", (event) => {
+  event.preventDefault();
+  loading.classList.add("show");
+  let value = 0;
+  const messages = [
+    "INITIALIZING SYSTEM...",
+    "BYPASSING DIGITAL FIREWALL...",
+    "ACCESSING PERSONAL DATABASE...",
+    "DECRYPTING PROFILE...",
+    "ACCESS GRANTED."
+  ];
+  const timer = setInterval(() => {
+    value += 2;
+    if (value > 100) value = 100;
+    progress.style.width = value + "%";
+    percent.textContent = value + "%";
+    loadingStatus.textContent = messages[Math.min(4, Math.floor(value / 25))];
 
-    <section>
+    if (value >= 100) {
+      clearInterval(timer);
+      setTimeout(() => {
+        loading.classList.remove("show");
+        document.getElementById("homePage").style.display = "none";
+        document.getElementById("introPage").classList.add("show");
+        window.scrollTo(0, 0);
+      }, 350);
+    }
+  }, 45);
+});
 
-      <h2>联系我</h2>
+document.getElementById("backButton").addEventListener("click", () => {
+  document.getElementById("introPage").classList.remove("show");
+  document.getElementById("homePage").style.display = "block";
+  window.scrollTo(0, 0);
+});
 
-      <p>欢迎来到我的个人主页！</p>
+/* 六位密码彩蛋 */
+const passwordInput = document.getElementById("passwordInput");
+const slots = document.querySelectorAll(".slot");
 
-    </section>
+passwordInput.addEventListener("input", () => {
+  const value = passwordInput.value.slice(0, 6);
+  slots.forEach((slot, i) => {
+    slot.textContent = value[i] || "_";
+  });
+});
 
-  </main>
+document.getElementById("unlockButton").addEventListener("click", () => {
+  if (passwordInput.value.toLowerCase() === "zgj666") {
+    document.getElementById("modalTitle").textContent = "◆ ACCESS GRANTED ◆";
+    document.getElementById("modalHint").textContent = "隐藏信息已成功解密";
+    document.getElementById("secretMessage").style.display = "block";
+    passwordInput.style.display = "none";
+    document.getElementById("slots").style.display = "none";
+    document.getElementById("unlockButton").style.display = "none";
+  } else {
+    document.getElementById("modalHint").textContent =
+      "访问密码错误，请重新尝试";
+    passwordInput.value = "";
+    slots.forEach(slot => slot.textContent = "_");
+    passwordInput.focus();
+  }
+});
 
-  <footer>
-
-    © 2026 我的个人主页
-
-  </footer>
-
+document.getElementById("closeButton").addEventListener("click", () => {
+  document.getElementById("secretModal").classList.remove("show");
+});
+</script>
 </body>
-
 </html>
